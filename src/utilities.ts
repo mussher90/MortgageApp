@@ -676,7 +676,11 @@ export function calculateMultipleLoans(loans: LoanInput[]): {
       loanBalances[calc.id] = remainingBalance;
     }
 
-    if (!monthHasPayments) break;
+    // Only accumulate year data if there were payments this month
+    if (!monthHasPayments) {
+      currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+      continue;
+    }
 
     const yearBucket = yearlyByCalendar.get(calendarYear) || {
       principal: 0,
